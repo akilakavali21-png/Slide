@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Image Slider 2</title>
+
+  <style>
+    body {
+      background: linear-gradient(to right, #dfe9f3, #ffffff);
+      font-family: Arial;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .box {
+      width: 420px;
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      margin-bottom: 10px;
+    }
+
+    img {
+      width: 100%;
+      height: 260px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+
+    .controls {
+      margin-top: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    button {
+      background-color: #222;
+      color: white;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #444;
+    }
+
+    #count {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h2>Image Slider</h2>
+
+    <img id="imgSlider">
+
+    <div class="controls">
+      <button onclick="prev()">Previous</button>
+      <span id="count"></span>
+      <button onclick="next()">Next</button>
+    </div>
+  </div>
+
+  <script>
+    const pics = [
+      "https://picsum.photos/id/1035/600/400",
+      "https://picsum.photos/id/1043/600/400",
+      "https://picsum.photos/id/1050/600/400",
+      "https://picsum.photos/id/1069/600/400"
+    ];
+
+    let i = 0;
+
+    const img = document.getElementById("imgSlider");
+    const count = document.getElementById("count");
+
+    function show() {
+      img.src = pics[i];
+      count.innerText = `Image ${i + 1} of ${pics.length}`;
+    }
+
+    function next() {
+      i = (i + 1) % pics.length;
+      show();
+    }
+
+    function prev() {
+      i = (i - 1 + pics.length) % pics.length;
+      show();
+    }
+
+    show();
+  </script>
+
+</body>
+</html>

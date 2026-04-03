@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Random Color Generator</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#f0f0f0;
+    font-family:Arial, sans-serif;
+}
+
+.card{
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+
+h1{
+    margin-bottom:25px;
+}
+
+.box-container{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.box{
+    width:70px;
+    height:70px;
+    border-radius:10px;
+    cursor:pointer;
+    box-shadow:0 3px 8px rgba(0,0,0,0.2);
+}
+
+.red{background:red;}
+.blue{background:blue;}
+.green{background:green;}
+.orange{background:orange;}
+
+p{
+    color:gray;
+    font-size:14px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+    <h1>Random Color Generator</h1>
+
+    <div class="box-container">
+        <div class="box red"></div>
+        <div class="box blue"></div>
+        <div class="box green"></div>
+        <div class="box orange"></div>
+    </div>
+
+    <p>Click a box to change the background!</p>
+</div>
+
+<script>
+const boxes = document.querySelectorAll(".box");
+
+  boxes.forEach(box => {
+    box.addEventListener("click", function() {
+      document.body.style.backgroundColor =
+        window.getComputedStyle(this).backgroundColor;
+    });
+  });
+</script>
+
+</body>
+</html>
